@@ -16,8 +16,12 @@ import (
 
 var rootCmd = &cobra.Command{
 	Use:   "twich",
-	Short: "Twitch Chat TUI in Go",
-	Long: `Twitch Chat TUI in Go`,
+	Short: "Read live chat from Twitch and YouTube",
+	Long: `twich displays live chat from Twitch, YouTube, or both in your terminal.
+Use the chat command and provide at least one chat source.`,
+	Example: `  twich chat --twitch helpytv --youtube @mkbhd
+  twich chat --twitch helpytv
+  twich chat --youtube JFfPyuo67E8`,
 	
 	Run: func(cmd *cobra.Command, args []string) {
 		asciiBanner := []string{
@@ -63,9 +67,4 @@ func Execute() {
 		os.Exit(1)
 	}
 }
-
-func init() {
-	rootCmd.Flags().BoolP("toggle", "t", false, "Help message for toggle")
-}
-
 

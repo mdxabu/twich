@@ -18,20 +18,18 @@ var (
 // chatCmd represents the chat command
 var chatCmd = &cobra.Command{
 	Use:   "chat",
-	Short: "Fetch live chat from Twitch and YouTube simultaneously",
+	Short: "Read live chat from Twitch, YouTube, or both",
 	Long: `This command connects to a Twitch channel's IRC chat and
-scrapes a YouTube Live stream chat using a Python bridge.
+reads YouTube Live chat using a Python bridge. Provide at least one source;
+the Twitch and YouTube flags can be used independently or together.
 
-The -y flag accepts a YouTube @handle, channel username, full channel URL,
-or a raw video ID. The tool will automatically resolve the channel's
-currently active live stream.
-
-Examples:
-  twich chat -t helpytv -y @mkbhd
-  twich chat -y mkbhd
-  twich chat -y https://www.youtube.com/@mkbhd
-  twich chat -y JFfPyuo67E8
-  twich chat -t helpytv`,
+The YouTube flag accepts a @handle, channel URL, or live video ID. For a
+channel, twich automatically resolves its currently active live stream.
+YouTube chat requires Python 3 and the packages listed in requirements.txt.`,
+	Example: `  twich chat --twitch helpytv --youtube @mkbhd
+  twich chat -t helpytv
+  twich chat --youtube https://www.youtube.com/@mkbhd
+  twich chat -y JFfPyuo67E8`,
 
 	Run: func(cmd *cobra.Command, args []string) {
 		if twitchUser == "" && ytChannel == "" {
@@ -48,7 +46,6 @@ Examples:
 func init() {
 	rootCmd.AddCommand(chatCmd)
 
-	// Defining separate flags for Twitch and YouTube
-	chatCmd.Flags().StringVarP(&twitchUser, "twitch", "t", "", "Twitch username to fetch chat from")
-	chatCmd.Flags().StringVarP(&ytChannel, "youtube", "y", "", "YouTube channel @handle, username, URL, or video ID")
+	chatCmd.Flags().StringVarP(&twitchUser, "twitch", "t", "", "Twitch channel username (no #)")
+	chatCmd.Flags().StringVarP(&ytChannel, "youtube", "y", "", "YouTube @handle, channel URL, or live video ID")
 }
